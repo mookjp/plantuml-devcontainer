@@ -1,0 +1,24 @@
+@startuml sample-diagram
+
+' シンプルなシーケンス図の例
+title Sample PlantUML Diagram
+
+actor User
+participant "Web Browser" as Browser
+participant "API Server" as API
+database "Database" as DB
+
+User -> Browser: Open page
+Browser -> API: GET /api/data
+activate API
+
+API -> DB: SELECT * FROM users
+activate DB
+DB --> API: Return data
+deactivate DB
+
+API --> Browser: JSON response
+deactivate API
+Browser --> User: Display data
+
+@enduml

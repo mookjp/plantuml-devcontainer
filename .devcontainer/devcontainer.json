@@ -1,0 +1,52 @@
+{
+  "name": "PlantUML Development Environment with Claude Code",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "17",
+      "installMaven": "false",
+      "installGradle": "false"
+    },
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true,
+      "installOhMyZsh": true,
+      "upgradePackages": true
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts"
+    },
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {},
+    "ghcr.io/flexwie/devcontainer-features/op:1": {},
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "jebbs.plantuml",
+        "redhat.java",
+        "vscjava.vscode-java-pack"
+      ],
+      "settings": {
+        "plantuml.server": "http://localhost:8080",
+        "plantuml.render": "PlantUMLServer",
+        "plantuml.commandArgs": [
+          "-charset",
+          "UTF-8"
+        ],
+        "plantuml.exportOutDir": "out",
+        "plantuml.exportFormat": "png",
+        "plantuml.exportSubFolder": false,
+        "files.associations": {
+          "*.puml": "plantuml",
+          "*.pu": "plantuml",
+          "*.plantuml": "plantuml"
+        }
+      }
+    }
+  },
+  "forwardPorts": [
+    8080
+  ],
+  "remoteUser": "vscode"
+}
